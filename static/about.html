@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Sales Workbench</title>
+<link rel="icon" href="brand/logo.svg" type="image/svg+xml">
+<link rel="icon" href="brand/logo-32.png" type="image/png" sizes="32x32">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1F4E79">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Workbench">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+<style>
+  .about { max-width: 1080px; margin: 0 auto; padding: 28px 20px 60px; }
+  .about h2 { color: var(--blue); font-size: 22px; margin: 44px 0 6px; }
+  .about h3 { color: var(--navy); font-size: 15px; margin: 0 0 6px; }
+  .about p, .about li { font-size: 15px; line-height: 1.55; }
+  .lede { font-size: 18px !important; color: var(--ink); max-width: 820px; }
+  .kicker { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; color: var(--muted); margin: 0 0 6px; }
+  .hero h1 { margin: 0 0 10px; font-size: 34px; color: var(--blue); }
+  .sub { color: var(--muted); margin-top: 0; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 14px; margin-top: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .card p { margin: 0; font-size: 14px; color: #333; }
+  .card ul { margin: 6px 0 0; padding-left: 18px; }
+  .card li { font-size: 14px; }
+
+  /* architecture diagram */
+  .arch { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-top: 14px; }
+  .tier { display: grid; gap: 10px; }
+  .tier.clients { grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
+  .tier.services { grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
+  .cards.three { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+  .box { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--bg); font-size: 13px; }
+  .box b { display: block; color: var(--navy); font-size: 14px; margin-bottom: 2px; }
+  .box small { color: var(--muted); }
+  .flow { text-align: center; color: var(--muted); font-size: 12px; margin: 8px 0; }
+  .flow::before { content: "↓"; display: block; font-size: 20px; color: var(--blue); line-height: 1; }
+  .platform { border: 2px solid var(--navy); border-radius: 10px; padding: 12px; }
+  .platform > .label { font-size: 12px; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+  .app { background: var(--navy); color: #fff; border-radius: 8px; padding: 12px 14px; }
+  .app b { font-size: 15px; }
+  .app small { color: #C9D7E6; }
+  .routes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 8px; margin-top: 10px; }
+  .route { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); border-radius: 6px; padding: 7px 9px; font-size: 12px; }
+  .route code { color: #fff; font-weight: 700; }
+  .platform .flow { color: var(--navy); }
+  .vcf { border: 2px dashed #5A6470; border-radius: 10px; padding: 12px; background: #F7F9FB; }
+  .vcf > .label { font-size: 12px; font-weight: 700; color: #5A6470; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+  .tier.vcf-parts { grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); }
+  .vcf .box { background: #fff; }
+
+
+  .about code { overflow-wrap: anywhere; }
+  code { font-family: Menlo, Consolas, monospace; font-size: .92em; }
+
+  .links { font-size: 14px !important; margin-top: 14px; }
+  .about a { color: var(--blue); }
+  .note { font-size: 13px !important; color: var(--muted); }
+  .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; }
+  .app.coach { background: #2C3D52; border-left: 4px solid var(--gold, #F2B33D); }
+  .codes { columns: 2 220px; margin: 6px 0 0; padding-left: 18px; }
+  @media (max-width: 600px) { .hero h1 { font-size: 27px; } }
+</style>
+<script src="viewer.js"></script>
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><h1>Sales Workbench</h1><span class="status">About</span></div>
+  <div class="actions">
+    <a class="btn ghost" id="hub-link" data-config="hubUrl" hidden target="_blank" rel="noopener">View in Tanzu Hub</a>
+    <a class="btn primary" href="./">Back to the app</a>
+  </div>
+</header>
+
+<main class="about">
+  <section class="hero">
+    <p class="kicker">About this application</p>
+    <h1>A sales pipeline, an AI Assistant and a Sales Coach, on VMware Tanzu Platform and VCF</h1>
+    <p class="lede">Sales Workbench keeps a target-account pipeline in one place, organized by agency, and turns it into
+      executive slides. An AI Assistant researches and updates accounts from a laptop or an iPhone, and a read-only
+      Sales Coach inspects the deals like a first-line manager in a weekly 1:1. It runs on VMware Tanzu Platform on VMware
+      Cloud Foundation, with a managed database, single sign-on and a platform-hosted model.</p>
+    <p class="links" data-needs="hubUrl" hidden>See it running on the platform:
+      <a data-config="hubUrl" hidden target="_blank" rel="noopener">Tanzu Hub</a>
+      <a data-config="appsManagerUrl" hidden target="_blank" rel="noopener">· Apps Manager: Workbench</a>
+      <a data-config="coachAppsManagerUrl" hidden target="_blank" rel="noopener">· Apps Manager: Sales Coach</a></p>
+  </section>
+
+  <section>
+    <h2>What it does</h2>
+    <p>One editable list of target accounts, organized as Priority, Pipeline and Nurture and grouped under their agencies, that is always ready to present.</p>
+    <div class="cards three">
+      <div class="card"><h3>Pipeline editor</h3><p>Accounts, stage, use case, quarter, products and commentary in one table. Autosaves, and keeps
+        two devices in sync with version checks so edits never overwrite each other.</p></div>
+      <div class="card"><h3>Agencies</h3><p>Every account sits under a parent agency (Commerce › NOAA, Census, NIST). Switch the pipeline
+        between Sections and Agencies, see each agency's rolled-up ABV, and keep a department profile, links and diary at the agency level.</p></div>
+      <div class="card"><h3>ABV that follows the deal</h3><p>Link a ROM (rough order of magnitude) proposal to an account and its rough total and products
+        become the account's ABV and product chips, kept in step as the ROM changes. Without a ROM, type the ABV and tag the products.</p></div>
+      <div class="card"><h3>Opportunity review</h3><p>The QBR opportunity review for each deal: stakeholders, pain, why now, buying path,
+        competition, risks, dated next steps and a RAG status, with a one-slide export.</p></div>
+      <div class="card"><h3>Heat map</h3><p>Where the big rocks stand: qualification from a weighted checklist, engagement from the diary,
+        and dollars per solution play, presentable as the QBR heat map.</p></div>
+      <div class="card"><h3>Sales Diary &amp; Account Profile</h3><p>Each account keeps a dated diary, its links and files, and a living profile
+        (people, organization, agency strategy, challenges, competition, our plan). The commentary writes itself from the diary,
+        the opportunity review and the plan a few minutes after they change; type in it to pin your own wording, and draft
+        slide-ready versions for review before a QBR.</p></div>
+      <div class="card"><h3>Research prompts &amp; briefing</h3><p>A library of prompts for specific product openings. The weekly research
+        runs every prompt that's on, the findings land in each account's Latest under their own tag, and the Monday briefing gives each its own section.</p></div>
+      <div class="card"><h3>Campaigns &amp; ROM</h3><p>Rank the best-fit accounts for an event, scoped to agencies, with a personal invitation for each.
+        Rough out a pricing proposal from the product catalog and export it as one slide.</p></div>
+      <div class="card"><h3>Sales Coach</h3><p>A chat that reads the pipeline and coaches: the weekly 1:1, deal inspection, forecast challenge,
+        meeting prep and territory health. It finds the gaps, cites the evidence and can't change anything.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Architecture</h2>
+    <p>Two apps on Tanzu Platform. The Workbench serves people, scripts and the AI Assistant. The Sales Coach is an agent with no
+      code of its own: a persona file, a manifest and branding, run by the agent buildpack. The platform supplies the database,
+      identity, the model, routing and TLS.</p>
+    <div class="arch" role="img" aria-label="Browsers, the AI Assistant and the Sales Coach chat connect through the Tanzu router to the sales-crm app and the sales-coach agent; the coach reads the Workbench over MCP as Jeff; both apps use bound services, all running on VMware Cloud Foundation">
+      <div class="tier clients">
+        <div class="box"><b>Browser</b>Work laptop or iPhone<br><small>edit, present, export</small></div>
+        <div class="box"><b>AI Assistant</b>Web, iPhone and desktop<br><small>MCP connector, OAuth</small></div>
+        <div class="box"><b>Sales Coach chat</b>From the Sales Coach button<br><small>SSO sign-in</small></div>
+      </div>
+      <div class="flow">HTTPS</div>
+      <div class="platform">
+        <div class="label">VMware Tanzu Platform</div>
+        <div class="box" style="background:#fff"><b>Router</b><code>sales-targets.apps…</code> and <code>sales-coach.apps…</code><small> · TLS, load balancing, health-managed instances</small></div>
+        <div class="flow">routes to</div>
+        <div class="apps">
+          <div class="app">
+            <b>sales-crm</b> <small>· Python buildpack · 2 × 256 MB</small>
+            <div class="routes">
+              <div class="route"><code>/</code><br>web app, slides, heat map</div>
+              <div class="route"><code>/api/*</code><br>JSON documents, version-checked</div>
+              <div class="route"><code>/auth/*</code><br>SSO sign-in</div>
+              <div class="route"><code>/oauth/*</code><br>authorizes AI clients</div>
+              <div class="route"><code>/mcp</code><br>27 tools for the AI Assistant</div>
+              <div class="route"><code>/mcp/coach</code><br>9 read-only tools for the coach</div>
+            </div>
+          </div>
+          <div class="app coach">
+            <b>sales-coach</b> <small>· agent buildpack · no code</small>
+            <div class="routes">
+              <div class="route"><code>AGENTS.md</code><br>coaching persona and rules</div>
+              <div class="route"><code>manifest.yml</code><br>model, services, lockdown</div>
+              <div class="route"><code>branding/</code><br>logo and colors</div>
+              <div class="route"><b>→ /mcp/coach</b><br>MCP over HTTPS, signed in as <span data-owner>Jeff</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="flow">service bindings (credentials injected at runtime)</div>
+        <div class="tier services">
+          <div class="box" style="background:#fff"><b>sales-targets-db</b>On-demand PostgreSQL<br><small>documents, versions, change log, files</small></div>
+          <div class="box" style="background:#fff"><b>sales-targets-sso · sales-coach-sso</b>Tanzu Single Sign-On<br><small>your single sign-on plan</small></div>
+          <div class="box" style="background:#fff"><b>sales-crm-model</b>Platform-hosted model<br><small>gpt-oss-120b: commentary written from the diary</small></div>
+          <div class="box" style="background:#fff"><b>sales-coach-model</b>Platform-hosted model<br><small>gpt-oss-120b, US-made, open-weight</small></div>
+          <div class="box" style="background:#fff"><b>workbench-coach-mcp</b>MCP server binding<br><small>the Workbench URL only, no key</small></div>
+        </div>
+      </div>
+      <div class="flow">runs on</div>
+      <div class="vcf">
+        <div class="label">VMware Cloud Foundation · private cloud</div>
+        <div class="tier vcf-parts">
+          <div class="box"><b>vSphere</b>Compute for every platform, database and model VM<br><small>HA restarts, DRS balancing</small></div>
+          <div class="box"><b>vSAN</b>Storage for the Postgres data<br><small>policy-based, replicated</small></div>
+          <div class="box"><b>NSX</b>Software-defined networking<br><small>segments, load balancing, firewall</small></div>
+          <div class="box"><b>SDDC Manager &amp; VCF Operations</b>Lifecycle and monitoring<br><small>patching, capacity, health</small></div>
+        </div>
+      </div>
+    </div>
+    <p class="note">The Workbench also runs on a Mac Mini with no services at all: it falls back to a JSON file and no sign-in.
+      Tanzu turns the same code into a managed, multi-device, secured service without forks.</p>
+  </section>
+
+  <section data-needs="coachUrl" hidden>
+    <h2>Sales Coach</h2>
+    <p>A seasoned sales manager in a chat window. It reads the same data <span data-owner>Jeff</span> sees, checks each deal against a coaching lens
+      (who signs, how many threads, why now, how they buy, who else is in it, what's next), and ends every answer with one action.</p>
+    <div class="cards">
+      <div class="card"><h3>Read-only by construction</h3><ul>
+        <li>Its endpoint, <code>/mcp/coach</code>, serves only 9 read tools; any other tool name is refused</li>
+        <li>When something should change, it says what and where, and <span data-owner>Jeff</span> makes the change</li>
+        <li>Every coach call is written to the app log, so there's an audit trail</li></ul></div>
+      <div class="card"><h3>Only <span data-owner>Jeff</span>'s data, only for <span data-owner>Jeff</span></h3><ul>
+        <li>The coach holds no key to the Workbench. Each user clicks <b>Connect</b> and signs in to the Workbench itself</li>
+        <li>The Workbench accepts only <span data-owner>Jeff</span>'s email, so anyone else gets a chat with no tools and no data</li>
+        <li>No web search, no uploads, no debug or admin panels</li></ul></div>
+      <div class="card"><h3>Built for a smaller model</h3><ul>
+        <li><code>deal_inspection</code>: the account, review, profiles, diary, 90 days of deal moves and gaps in one call</li>
+        <li><code>find_gaps</code>: the rules run in the Workbench, not the model, and every gap cites a field and a date</li>
+        <li>Knows both fiscal calendars: Broadcom (starts in November) and federal (ends September 30)</li></ul></div>
+    </div>
+    <h3 style="margin-top:18px">The gaps it looks for</h3>
+    <ul class="codes">
+      <li>Stale or quiet accounts (no diary entry in 30 days)</li>
+      <li>Active deals with no opportunity review</li>
+      <li>No economic buyer named</li>
+      <li>Single-threaded on one champion</li>
+      <li>No compelling event or close date</li>
+      <li>No dated next step</li>
+      <li>Quarter passed but the deal is still open</li>
+      <li>Forecast ahead of the evidence</li>
+      <li>All-green RAG on a stale deal</li>
+      <li>Competitive renewal within 6 months, no plan</li>
+      <li>Priority deals missing EAR / ARR (flagged, never estimated)</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

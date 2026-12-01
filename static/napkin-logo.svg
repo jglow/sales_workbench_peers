@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="A paper napkin with a coffee ring and a doodled dollar estimate">
+  <defs>
+    <pattern id="quilt" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0H10M0 0V10" stroke="#E6DDCB" stroke-width="1.2" fill="none"/>
+    </pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="1.5" dy="2.5" stdDeviation="2" flood-color="#5B4A2E" flood-opacity=".28"/>
+    </filter>
+  </defs>
+  <g transform="rotate(-6 60 60)" filter="url(#shadow)">
+    <!-- napkin, slightly wavy edges, folded top-right corner -->
+    <path d="M14 18 Q37 15 60 18 T86 17 L104 35 Q106 60 103 82 T104 104 Q80 106 60 103 T15 104 Q13 82 16 60 T14 18Z" fill="#FFFDF7"/>
+    <path d="M14 18 Q37 15 60 18 T86 17 L104 35 Q106 60 103 82 T104 104 Q80 106 60 103 T15 104 Q13 82 16 60 T14 18Z" fill="url(#quilt)"/>
+    <path d="M86 17 L104 35 L88 34 Z" fill="#EFE6D3"/>
+    <path d="M86 17 L88 34 L104 35" fill="none" stroke="#D9CDB4" stroke-width="1"/>
+    <!-- coffee ring -->
+    <circle cx="80" cy="80" r="16" fill="none" stroke="#B5835A" stroke-opacity=".55" stroke-width="3.2" stroke-dasharray="70 6 18 4"/>
+    <circle cx="81" cy="81" r="12.5" fill="none" stroke="#B5835A" stroke-opacity=".25" stroke-width="1.4"/>
+    <!-- pencil doodle: "$?" and a hopeful bar chart -->
+    <path d="M37 34c-6-3-14 0-12 6s13 4 13 11-10 8-14 4M31 30v31" fill="none" stroke="#2B4A6F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M45 37c1-5 9-6 10-1s-6 6-6 11M49 54v1" fill="none" stroke="#2B4A6F" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M27 92V82M35 92V74M43 92V66M51 92V55" stroke="#C0392B" stroke-width="4" stroke-linecap="round"/>
+    <path d="M24 93.5Q40 92 56 94" fill="none" stroke="#2B4A6F" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M50 49l4 3 1-5" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(1 0)"/>
+  </g>
+</svg>

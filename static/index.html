@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Workbench</title>
+<link rel="icon" href="brand/logo.svg" type="image/svg+xml">
+<link rel="icon" href="brand/logo-32.png" type="image/png" sizes="32x32">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1F4E79">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Workbench">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+<script src="viewer.js"></script>
+<script src="/api/products.js"></script>
+<script src="plays.js"></script>
+<script src="review.js"></script>
+</head>
+<body>
+<header class="bar">
+  <div class="brand">
+    <img class="logo" src="brand/logo.svg" alt="" width="32" height="32">
+    <h1>Sales Workbench</h1>
+    <span id="status" class="status">Loading…</span>
+  </div>
+  <div class="actions">
+    <input id="search" type="search" placeholder="Filter accounts…" aria-label="Filter accounts by name" title="Filters by account name. Use 🔍 Search all for everything else.">
+    <button id="btn-search-all" class="btn ghost" title="Search everything: accounts, profiles, diary entries, links, ROMs, campaigns, briefing (⌘K)">🔍 Search all</button>
+    <button id="btn-present" class="btn primary">Present</button>
+    <button id="btn-export" class="btn">Export PowerPoint</button>
+    <button id="btn-briefing" class="btn ghost" title="Weekly pipeline briefing from the AI Assistant">Briefing</button>
+    <a class="btn ghost napkin-btn" href="napkin.html" title="ROM: rough order of magnitude pricing proposals"><img src="brand/rom-logo.svg" alt="" width="18" height="18">ROM</a>
+    <a class="btn ghost" href="campaigns.html" title="Campaigns: AI-ranked targets and draft emails for an event or promotion">Campaigns</a>
+    <a class="btn ghost" href="prompts.html" title="Research prompts: saved prompts for specific product openings, run weekly or on demand">Prompts</a>
+    <a class="btn ghost" href="heatmap.html" title="Heat map: qualification, engagement and signals per account, against the big rocks">Heat map</a>
+    <a id="btn-coach" class="btn ghost" target="_blank" rel="noopener" title="Sales Coach: pipeline coaching on this data (read-only; opens in a new tab)" hidden>Sales Coach</a>
+    <details id="admin" class="menu">
+      <summary class="btn ghost" title="Changes, settings, backup and restore, about">Admin ▾</summary>
+      <div class="menu-items" role="menu">
+        <button id="btn-changes" type="button" role="menuitem" title="What changed recently, and who changed it">Changes</button>
+        <button id="btn-settings" type="button" role="menuitem" title="Slide titles, footers, rows per slide, milestones, checklist">Settings</button>
+        <button id="btn-inbox" type="button" role="menuitem" title="Feedback sent from peers' copies of the Workbench" hidden>Feedback inbox</button>
+        <button id="btn-sharing" type="button" role="menuitem" title="Who can view the app, and whether they see the Sales Diary">Sharing</button>
+        <hr>
+        <button id="btn-backup" type="button" role="menuitem" title="Download a JSON backup of the data">Backup</button>
+        <label role="menuitem" title="Restore from a JSON backup">Restore…<input id="file-restore" type="file" accept="application/json,.json" hidden></label>
+        <hr>
+        <a role="menuitem" href="about.html" title="What this app is and how it runs on Tanzu Platform">About</a>
+      </div>
+    </details>
+  </div>
+  <details id="mnav" class="menu mnav">
+    <summary class="btn ghost" aria-label="Menu">☰</summary>
+    <div class="menu-items" role="menu">
+      <button id="m-search" type="button" role="menuitem">Search everything</button>
+      <button id="m-briefing" type="button" role="menuitem">Briefing</button>
+      <a role="menuitem" href="napkin.html">ROM</a>
+      <a role="menuitem" href="campaigns.html">Campaigns</a>
+      <a role="menuitem" href="prompts.html">Prompts</a>
+      <a role="menuitem" href="heatmap.html">Heat map</a>
+      <a id="m-coach" role="menuitem" target="_blank" rel="noopener" hidden>Sales Coach</a>
+      <hr>
+      <button id="m-changes" type="button" role="menuitem">Changes</button>
+      <button id="m-settings" type="button" role="menuitem">Settings</button>
+      <a role="menuitem" href="about.html">About</a>
+      <a id="m-signout" role="menuitem" href="/auth/logout" hidden>Sign out</a>
+    </div>
+  </details>
+</header>
+
+<div id="banner" class="banner" hidden></div>
+
+<div class="top-row">
+<section id="summary" class="summary" aria-label="Pipeline summary"></section>
+<section id="events" class="events" aria-label="Upcoming events">
+  <div class="events-head">
+    <h2>Upcoming events</h2>
+    <span id="events-at" class="events-at"></span>
+    <button id="events-toggle" class="events-toggle" type="button" aria-expanded="false" aria-controls="events-text">Show</button>
+  </div>
+  <textarea id="events-text" rows="2" placeholder="Webinars, Explore on Tour, Carahsoft events… one per line, e.g.  Nov 4 — Explore on Tour, Washington DC"></textarea>
+</section>
+</div>
+<div class="mfilter"><button id="filter-toggle" class="btn ghost small" type="button" aria-expanded="false" aria-controls="filters">Filter</button><span id="filter-count-m" class="filter-count"></span></div>
+<div id="filters" class="filters" aria-label="Filters"></div>
+<main id="sections"></main>
+
+<dialog id="settings">
+  <form method="dialog" id="settings-form">
+    <h2>Settings</h2>
+    <fieldset>
+      <legend>Sales milestones</legend>
+      <p class="hint">The Milestone pick list on every row. Renaming a milestone updates every account in it. The Sales stage (Pipeline, Upside, Committed, Closed, Expected Lost, Invalid) is on each account's Deal tab.</p>
+      <div id="settings-stages"></div>
+      <button type="button" id="btn-add-stage" class="btn small">+ Add milestone</button>
+      <label class="inline">Flag accounts not updated in <input name="stale-days" type="number" min="1" max="365" step="1"> days</label>
+    </fieldset>
+    <fieldset id="qbr-box" hidden>
+      <legend>Commentary</legend>
+      <p class="hint">Commentary is written automatically from each account’s Sales Diary, opportunity review and plan, a few minutes after they change. Typing in it pins your wording until you click Unpin under it. Before a quarterly review, draft slide-ready commentary for every account: the drafts are pinned and flagged “Updated by AI” for you to review, and accounts you pinned by hand keep your wording.</p>
+      <button type="button" id="btn-qbr" class="btn small">Draft QBR commentary</button>
+      <button type="button" id="btn-qbr-end" class="btn small ghost">Back to automatic</button>
+      <span id="qbr-status" class="hint"></span>
+    </fieldset>
+    <fieldset>
+      <legend>Qualification checklist</legend>
+      <p class="hint">Checked items print on the slide under the row’s commentary, using the slide phrase. The weight (1–5) sets how much an item counts toward Qualification on the heat map.</p>
+      <div id="settings-checklist"></div>
+      <button type="button" id="btn-add-check" class="btn small">+ Add item</button>
+    </fieldset>
+    <fieldset>
+      <legend>Target &amp; forecast</legend>
+      <p class="hint">For the Territory summary. Forecast counts accounts at sales stage Closed, Committed or Upside whose quarter falls in this fiscal year; qualified pipeline counts accounts at or past the milestone you pick.</p>
+      <div class="target-row">
+        <label>Fiscal year <input name="target-fy" placeholder="FY27"></label>
+        <label>ABV target <input name="target-abv" placeholder="$0" inputmode="decimal"></label>
+        <label>Qualified pipeline starts at <select name="qualified-stage"></select></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Solution plays</legend>
+      <p class="hint">Marketing’s solution plays and the products behind each; a product can sit in more than one play. Each account gets a status per play (on each account’s Profile, Products &amp; plays tab).</p>
+      <div id="settings-plays"></div>
+      <button type="button" id="btn-add-play" class="btn small">+ Add play</button>
+    </fieldset>
+    <div id="settings-sections"></div>
+    <div class="dialog-actions">
+      <button value="cancel" class="btn ghost">Cancel</button>
+      <button value="save" class="btn primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="sharing" class="narrow">
+  <form method="dialog">
+    <h2>Sharing</h2>
+    <p class="hint">People listed here sign in with the platform's SSO and get view only: they can browse, search, present and export, but can’t change anything or use the AI Assistant connector.</p>
+    <label>View-only emails, one per line <textarea id="sharing-viewers" rows="4" placeholder="name@example.com"></textarea></label>
+    <label class="inline"><input type="checkbox" id="sharing-hide-diary"> Hide the Sales Diary from viewers</label>
+    <p class="hint">Hidden means the diary text never leaves the server for them; entry dates still count on the heat map.</p>
+    <div class="dialog-actions">
+      <button value="cancel" class="btn ghost" formnovalidate>Cancel</button>
+      <button value="save" class="btn primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="quickdiary" class="narrow">
+  <form method="dialog">
+    <h2 id="quickdiary-title">Diary</h2>
+    <textarea id="quickdiary-text" rows="6" placeholder="What happened? Meetings, calls, who said what, what's next…" aria-label="New diary entry"></textarea>
+    <div class="dialog-actions">
+      <input id="quickdiary-date" type="date" aria-label="Entry date">
+      <button value="cancel" class="btn ghost" formnovalidate>Cancel</button>
+      <button value="save" class="btn primary">Add entry</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="changes">
+  <form method="dialog">
+    <h2>What changed</h2>
+    <div class="changes-filters">
+      <select id="changes-days" aria-label="Period"><option value="1">Last 24 hours</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option><option value="180">Last 6 months</option></select>
+      <select id="changes-who" aria-label="Who"><option value="all">Everyone</option><option value="ai">AI only</option><option value="people">People only</option></select>
+    </div>
+    <div id="changes-list" class="changes-list"></div>
+    <div class="dialog-actions"><button value="close" class="btn primary">Close</button></div>
+  </form>
+</dialog>
+
+<dialog id="inbox">
+  <form method="dialog">
+    <h2>Feedback inbox</h2>
+    <p class="hint">Sent with the Feedback button on peers' copies. Only the text they typed reaches you.</p>
+    <label class="inline"><input id="inbox-done" type="checkbox"> Show done</label>
+    <div id="inbox-list" class="changes-list"></div>
+    <div class="dialog-actions"><button value="close" class="btn primary">Close</button></div>
+  </form>
+</dialog>
+
+<dialog id="narrative" class="wide">
+  <form method="dialog">
+    <div class="dialog-top"><h2 id="narrative-title">Account</h2><button value="close" class="btn primary">Close</button></div>
+    <p id="narrative-hint" class="hint">Saves automatically. Only the use case and products appear on slides.</p>
+    <div id="narrative-agency" class="narr-agency"></div>
+    <div id="narrative-tabs" class="tabs"></div>
+    <div id="narrative-body" class="narr-body"></div>
+  </form>
+</dialog>
+
+<dialog id="searchall" class="wide">
+  <form method="dialog">
+    <h2>Search everything</h2>
+    <input id="sa-q" class="sa-q" type="search" autocomplete="off" placeholder="Accounts, profiles, diary entries, links, ROMs, campaigns, briefing…" aria-label="Search everything">
+    <div id="sa-meta" class="hint"></div>
+    <div id="sa-results" class="sa-results"></div>
+    <div class="dialog-actions"><button value="close" class="btn primary">Close</button></div>
+  </form>
+</dialog>
+
+<dialog id="briefing">
+  <form method="dialog">
+    <div class="dialog-top"><h2>Pipeline briefing</h2><button value="close" class="btn primary">Close</button></div>
+    <p id="briefing-when" class="hint"></p>
+    <div id="briefing-text" class="briefing-text"></div>
+  </form>
+</dialog>
+
+<div id="present" class="present" hidden>
+  <div id="stage" class="stage"></div>
+  <div class="present-hint">← → to move · Esc to exit · <span id="present-count"></span></div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="vendor/pptxgen.bundle.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

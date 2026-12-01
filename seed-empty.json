@@ -1,0 +1,90 @@
+{
+ "version": 1,
+ "updatedAt": "",
+ "settings": {
+  "abvMinimums": {
+   "spring": 250000,
+   "ta": 150000,
+   "ds": 87500,
+   "vks": 0,
+   "vdf": 0,
+   "tp": 100000,
+   "tdi": 72000,
+   "am": 0,
+   "ps": 0
+  },
+  "sections": [
+   {
+    "id": "priority",
+    "name": "Priority",
+    "title": "Priority Target Accounts",
+    "footer": "Quarters are Broadcom fiscal and estimated. *ABV = sum of product minimums: TSSE $250K · TSTA $150K · TSDS $87.5K · TP $100K · TDI $72K.",
+    "rowsPerSlide": 4
+   },
+   {
+    "id": "pipeline",
+    "name": "Pipeline",
+    "title": "Pipeline Target Accounts",
+    "footer": "Quarters are Broadcom fiscal and estimated. *ABV = sum of product minimums: TSSE $250K · TSTA $150K · TSDS $87.5K · TP $100K · TDI $72K.",
+    "rowsPerSlide": 4
+   },
+   {
+    "id": "nurture",
+    "name": "Nurture",
+    "title": "Nurture Target Accounts",
+    "footer": "Nurture: revisit Q1 FY28. *ABV = sum of product minimums: TSSE $250K · TSTA $150K · TSDS $87.5K · TP $100K · TDI $72K.",
+    "rowsPerSlide": 7
+   }
+  ],
+  "checklist": [
+   {
+    "id": "tam",
+    "label": "Working with TAM",
+    "phrase": "Working with TAM."
+   },
+   {
+    "id": "vcf",
+    "label": "VCF Deployed",
+    "phrase": "VCF deployed."
+   },
+   {
+    "id": "ela",
+    "label": "Part of ELA Proposal",
+    "phrase": "Part of ELA proposal."
+   },
+   {
+    "id": "poc",
+    "label": "POC in Progress",
+    "phrase": "POC in progress."
+   }
+  ],
+  "stages": [
+   {
+    "id": "na",
+    "label": "N/A"
+   },
+   {
+    "id": "s0",
+    "label": "1-Prospect"
+   },
+   {
+    "id": "s1",
+    "label": "2-Discovery"
+   },
+   {
+    "id": "s3",
+    "label": "3-Verify"
+   },
+   {
+    "id": "s4",
+    "label": "4-Prove"
+   },
+   {
+    "id": "s5",
+    "label": "5-Propose"
+   }
+  ],
+  "staleDays": 30
+ },
+ "rows": []
+}

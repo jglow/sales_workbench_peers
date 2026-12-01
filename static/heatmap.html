@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heat map · Sales Workbench</title>
+<link rel="icon" href="brand/logo.svg" type="image/svg+xml">
+<link rel="icon" href="brand/logo-32.png" type="image/png" sizes="32x32">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1F4E79">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Workbench">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="heatmap.css">
+<script src="viewer.js"></script>
+<script src="plays.js"></script>
+</head>
+<body>
+<header class="bar">
+  <div class="brand">
+    <h1>Heat map</h1>
+    <span id="status" class="status">Loading…</span>
+  </div>
+  <div class="actions">
+    <a class="btn ghost" href="/" title="Back to the pipeline">Sales Workbench</a>
+    <button id="btn-present" class="btn primary" type="button" title="Show the heat map slide full screen">Present</button>
+    <button id="btn-export" class="btn" type="button" title="Download the heat map as PowerPoint">Export PowerPoint</button>
+    <button id="btn-print" class="btn ghost" type="button" title="Print or save as PDF">Print</button>
+  </div>
+</header>
+
+<div id="banner" class="banner" hidden></div>
+
+<main class="hm">
+  <div class="hm-controls">
+    <div class="seg" id="view" role="tablist" aria-label="View">
+      <button type="button" data-view="plays">Solution plays</button>
+      <button type="button" data-view="engagement">Engagement</button>
+    </div>
+    <div class="seg eng-only" id="win" role="tablist" aria-label="Time window">
+      <button type="button" data-days="30">Last 30 days</button>
+      <button type="button" data-days="90">90 days</button>
+      <button type="button" data-days="180">180 days</button>
+    </div>
+    <div class="seg" id="secs" role="tablist" aria-label="Sections"></div>
+    <span class="hm-asof" id="asof"></span>
+  </div>
+  <section class="hm-tiles eng-only" id="tiles" aria-label="Summary"></section>
+  <div class="hm-legend eng-only" aria-hidden="true">
+    <span>Heat</span><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><span>more</span>
+    <span class="hm-legend-sep">◆ Big rock</span>
+  </div>
+  <div class="hm-wrap"><table class="hm-table" id="grid"></table></div>
+  <section class="plays-only pl-legend-wrap">
+    <h2>Legend</h2>
+    <div class="hm-wrap"><table class="pl-table pl-legend" id="pl-legend"></table></div>
+    <p class="hint">Play dollars are typed on each account's Products &amp; plays tab, or come from its ROM (a product in several plays counts under the first). Bands are set per play in Settings → Solution plays. Present and Export PowerPoint cover the accounts shown, with this legend as the appendix slide.</p>
+  </section>
+  <details class="hm-how eng-only">
+    <summary>How this is scored</summary>
+    <div id="how"></div>
+  </details>
+</main>
+
+<div id="present" class="present" hidden>
+  <div id="stage" class="stage"></div>
+  <div class="present-hint" id="present-hint">Esc or click to exit</div>
+</div>
+
+<script src="vendor/pptxgen.bundle.js"></script>
+<script src="heatmap.js"></script>
+</body>
+</html>

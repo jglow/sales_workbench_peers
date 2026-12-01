@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompts · Sales Workbench</title>
+<link rel="icon" href="brand/logo.svg" type="image/svg+xml">
+<link rel="icon" href="brand/logo-32.png" type="image/png" sizes="32x32">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1F4E79">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Workbench">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="campaigns.css">
+<link rel="stylesheet" href="prompts.css">
+<script src="viewer.js"></script>
+</head>
+<body>
+<header class="bar">
+  <div class="brand">
+    <h1>Research prompts</h1>
+    <span id="status" class="status">Loading…</span>
+  </div>
+  <div class="actions">
+    <a class="btn ghost" href="/" title="Back to the pipeline">Sales Workbench</a>
+    <a class="btn ghost" href="campaigns.html">Campaigns</a>
+    <a class="btn ghost napkin-btn" href="napkin.html"><img src="brand/rom-logo.svg" alt="" width="18" height="18">ROM</a>
+  </div>
+</header>
+
+<div id="banner" class="banner" hidden></div>
+
+<div class="camp-layout">
+  <aside class="camp-side">
+    <button id="btn-new" class="btn primary camp-wide">+ New prompt</button>
+    <div id="prompt-list" class="camp-list"></div>
+    <button id="btn-run-all" class="btn camp-wide" type="button" title="Copies a request to paste into a chat with the AI Assistant (Sales Targets connector)">Copy request: run all</button>
+    <p class="hint side-hint">The weekly research runs every prompt that’s on. Each prompt’s findings show in the account’s Latest, marked with its tag, and get their own section in the Monday briefing.</p>
+  </aside>
+  <main id="editor" class="camp-main"></main>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<script src="prompts.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# Your copy of Sales Workbench on Tanzu Platform. Don't push it by hand: setup.sh and update.sh fill in the
+# ((variables)) from vars.yml.
+# Your data lives in your own Postgres service; you sign in with your own SSO client; nothing is shared with
+# anyone else's copy. The password (TS_PASSWORD) is set with cf set-env, never in this file.
+applications:
+- name: ((app_name))
+  routes:
+  - route: ((app_name)).((apps_domain))
+  memory: 256M
+  instances: 1
+  buildpacks:
+  - python_buildpack
+  command: python server.py
+  services:
+  - ((app_name))-db    # on-demand Postgres: your accounts, ROMs, campaigns, prompts
+  # ((app_name))-sso (single sign-on) is bound by setup.sh, which gives it this app's callback URL
+  env:
+    TS_OWNER_NAME: ((owner_name))
+    TS_OWNER_FULL_NAME: ((owner_full_name))
+    TS_TERRITORY: ((territory))
+    TS_PRODUCTS: ((products))             # tanzu or vcf
+    TS_ALLOWED_EMAILS: ((owner_email))    # only you can sign in
+    TS_PUBLIC_URL: https://((app_name)).((apps_domain))

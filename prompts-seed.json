@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "updatedAt": "",
+ "prompts": [
+  {
+   "id": "p-k8s",
+   "name": "Kubernetes landscape",
+   "tag": "K8s",
+   "from": "Built in",
+   "enabled": true,
+   "sections": ["priority", "pipeline"],
+   "lookFor": "Which Kubernetes or container platform the agency runs or is buying (very valuable to Jeff). Competitive platforms: Red Hat OpenShift, SUSE Rancher / RKE2, AWS EKS, Azure AKS, Google GKE, Mirantis, Nutanix NKP (formerly D2iQ), and DoD Platform One / Big Bang on non-VMware Kubernetes. Also: VKS or Tanzu Kubernetes Grid use, container-platform modernization programs, OpenShift or Rancher subscription purchases and renewals, Kubernetes platform RFIs, and job postings that name a Kubernetes platform.",
+   "howToSearch": "For Priority accounts, run one extra news search: the organization's name plus Kubernetes, OpenShift, Rancher, EKS, container platform. USAspending: one query per toptier agency with keywords [\"OpenShift\",\"Rancher\",\"Red Hat\",\"Kubernetes\"] over the last 365 days (subscriptions renew yearly, so a renewal up to a year old still tells Jeff what they run and roughly when it renews; older than 90 days is allowed for these awards); judge from the description whether the award is for a container platform. In \"why it matters\", name the platform and the likely renewal, e.g. \"K8s: OpenShift subscription renewal, likely up again ~2027-09\".",
+   "briefing": "Accounts with Kubernetes signals: these findings, accounts with the VKS product, or accounts with any of the checklist items \"VKS Enabled\", \"VKS Production Workloads\", \"Competitive Kubernetes\", \"K8s Platform Decision\", or a Profile competitive landscape naming a Kubernetes platform. For each (at most 6, strongest first): what the account runs or is buying (name the platform), and the next step. Next steps by situation: a competitive platform found - confirm scope and renewal timing, and position VKS on the VCF they already own (no new license) for coexistence or consolidation; a platform decision in play - get VKS into the evaluation; VKS enabled but no production workloads - offer an enablement workshop or POC; VKS in production - attach Tanzu Platform, Spring Enterprise, Trusted Artifacts or Data Services.",
+   "createdAt": "2026-10-22T00:00:00Z",
+   "updatedAt": "2026-10-22T00:00:00Z"
+  },
+  {
+   "id": "p-zt",
+   "name": "vDefend openings",
+   "tag": "ZT",
+   "from": "Built in",
+   "enabled": true,
+   "sections": ["priority", "pipeline"],
+   "lookFor": "Zero-trust / lateral security signals for vDefend: zero-trust strategy or progress against OMB M-22-09 and the CISA Zero Trust Maturity Model (especially the network pillar), microsegmentation or east-west (lateral) traffic security programs, data center firewall, IDS/IPS or NDR purchases, refreshes and renewals, ransomware or intrusion incidents, and IG, GAO or FISMA findings about network segmentation. Competitive products: Palo Alto Networks (VM-Series, Prisma), Illumio, Cisco Secure Workload (Tetration) and Secure Firewall, Fortinet, Check Point, Akamai Guardicore. Also VMware NSX or vDefend distributed firewall already in use. The strongest signals are agencies already on VCF with a zero-trust deadline or a segmentation finding.",
+   "howToSearch": "For Priority accounts, run one extra news search: the organization's name plus zero trust, microsegmentation, firewall, Illumio, Palo Alto, network security. USAspending: one query per toptier agency with keywords [\"Illumio\",\"Palo Alto\",\"microsegmentation\",\"Guardicore\"] over the last 365 days (older than 90 days is allowed for these awards); judge from the description whether it is a segmentation or firewall purchase. In \"why it matters\", name any competitive product and the likely renewal, e.g. \"ZT: Illumio renewal, likely up again ~2027-06\".",
+   "briefing": "Accounts with zero-trust / lateral security signals: these findings, accounts with the VDF product, or accounts with any of the checklist items \"Zero Trust Initiative\", \"vDefend Deployed\", \"Competitive Segmentation\", \"Security Refresh/Audit\", or a Profile naming a competing firewall or segmentation product. For each (at most 5, strongest first): the signal (name any competitive product), whether the account has \"VCF Deployed\" checked, and the next step. Next steps by situation: VCF deployed with a zero-trust deadline or segmentation finding - offer a vDefend Security Intelligence traffic assessment or ATP POC on the VCF they already run; a competitive firewall or segmentation product found - confirm scope and renewal timing and position vDefend for the VCF east-west traffic; vDefend firewall in use without ATP - propose IDS/IPS, malware prevention and NDR; not on VCF - note it and qualify VCF first.",
+   "createdAt": "2026-10-22T00:00:00Z",
+   "updatedAt": "2026-10-22T00:00:00Z"
+  },
+  {
+   "id": "p-am",
+   "name": "AgentMinder openings",
+   "tag": "AM",
+   "from": "Built in",
+   "enabled": true,
+   "sections": ["priority", "pipeline"],
+   "lookFor": "An agency building or running AI agents that take actions (not just chatbots or summarizers), especially agents that touch citizen records, benefits/claims, tax or payment data, HR or procurement systems, IT/security operations, law-enforcement databases, or critical-infrastructure systems; coding agents in software teams; a Chief AI Officer, AI governance board or security office gating AI deployments; an AI-related ATO, audit or IG review. The strongest signals are agents that can change things and a governance owner who is holding them back.",
+   "howToSearch": "For Priority accounts, run one extra news search: the organization's name plus AI agents, agentic AI, Chief AI Officer, AI governance, AI ATO. AI use case inventory (Priority accounts, and Pipeline accounts whose use case or checklist mentions AI): find the agency's current annual AI use case inventory (web search \"<agency> AI use case inventory\"; often on the agency site under /ai) and look for use cases that act on their own (agents, automation that updates records, routes or approves work, IT/security automation) as opposed to chatbots or summarization. Report at most the two most relevant, source \"AI inventory\", with the inventory page as the URL and its publish or update date as the item date (older than 90 days is allowed for inventory items, because inventories are annual). In \"why it matters\", say what the agent does and what it touches, e.g. \"AM: claims-routing agent touching claimant PII\".",
+   "briefing": "Accounts with AgentMinder signals: these findings, accounts with the AM product, or accounts with any of the checklist items \"AI Agents Planned/Running\", \"Agents Touch Sensitive Data\", \"AI Governance Contact\", \"AI ATO/Audit Scheduled\". For each (at most 5, strongest first): the signal, which of the four checklist items are still unchecked, and the next step. The next step is to qualify, not pitch: confirm the agency and program, the agent use case and what it touches, and the security or AI governance contact (use the Profile's people when it names one), then bring in the identity security specialist.",
+   "createdAt": "2026-10-22T00:00:00Z",
+   "updatedAt": "2026-10-22T00:00:00Z"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+# An example of the vars.yml that setup.sh writes from your answers. vars.yml stays on your laptop.
+app_name: workbench-yourname
+apps_domain: apps.example.com
+owner_name: Alex
+owner_full_name: Alex Example
+owner_email: alex@example.com
+territory: US civilian agencies
+products: tanzu
+db_plan: on-demand-postgres-db
+sso_plan: your-company-sso

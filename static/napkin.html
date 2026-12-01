@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROM · Sales Workbench</title>
+<link rel="icon" href="brand/logo.svg" type="image/svg+xml">
+<link rel="icon" href="brand/logo-32.png" type="image/png" sizes="32x32">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1F4E79">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Workbench">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="stylesheet" href="napkin.css">
+<script src="viewer.js"></script>
+<script src="/api/products.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="napkin.html" title="ROM: rough order of magnitude">
+    <img src="brand/rom-logo.svg" alt="" class="logo" width="40" height="40">
+    <span>
+      <span class="name">ROM</span>
+      <span class="tag">Rough order of magnitude pricing</span>
+    </span>
+  </a>
+  <span id="status" class="status">Loading…</span>
+  <div class="actions">
+    <button id="btn-present" class="btn">Present</button>
+    <button id="btn-export" class="btn primary">Export PowerPoint</button>
+    <button id="btn-settings" class="btn ghost" title="Products, prices, units and minimums">Settings</button>
+    <a class="btn ghost" href="/" title="Back to the pipeline">Sales Workbench</a>
+  </div>
+</header>
+
+<div id="banner" class="banner" hidden></div>
+
+<div class="layout">
+  <aside class="side">
+    <button id="btn-new" class="btn primary wide">+ New ROM</button>
+    <div id="napkin-list" class="napkin-list"></div>
+  </aside>
+  <main id="editor" class="editor"></main>
+</div>
+
+<dialog id="settings">
+  <form method="dialog">
+    <h2>Settings</h2>
+    <fieldset>
+      <legend>Slide text</legend>
+      <div class="grid2">
+        <label>Title starts with <input id="set-prefix" placeholder="ROM for"></label>
+        <label>Default subtitle for new ROMs <input id="set-subtitle"></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Support charge</legend>
+      <p class="hint">Added as one line above the total: this percent of the discounted price of every line marked for it (products, not services).</p>
+      <div class="grid2">
+        <label>Name <input id="set-support-label" placeholder="CONUS support"></label>
+        <label>Percent of discounted price <input id="set-support-rate" inputmode="decimal" placeholder="10%"></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Products</legend>
+      <p class="hint">Picking a product on a ROM copies these values into the line, so changing a price here doesn’t rewrite ROMs you already made.
+        Line total = unit price × (1 − discount) × the larger of quantity and minimum quantity; discounts are set per line on each ROM.</p>
+      <div class="cat-head"><span>Product</span><span>SKU</span><span title="Pipeline product chip">Chip</span><span>Description</span><span>Unit</span><span>Unit price</span><span>Min qty</span><span title="Support charge applies">Support</span><span></span></div>
+      <div id="set-catalog"></div>
+      <button type="button" id="btn-add-product" class="btn small">+ Add product</button>
+    </fieldset>
+    <datalist id="units"><option value="unit"><option value="site"><option value="package"><option value="core"><option value="user"><option value="agent"><option value="block"><option value="hour"><option value="year"><option value="each"></datalist>
+    <div class="dialog-actions">
+      <button value="cancel" class="btn ghost">Cancel</button>
+      <button value="save" class="btn primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="present" class="present" hidden>
+  <div id="stage" class="stage"></div>
+  <div class="present-hint">Click or Esc to exit</div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="vendor/pptxgen.bundle.js"></script>
+<script src="napkin.js"></script>
+</body>
+</html>

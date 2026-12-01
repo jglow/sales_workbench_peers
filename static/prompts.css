@@ -1,0 +1,22 @@
+/* Research prompts page; layout and sheets come from campaigns.css */
+.side-hint { font-size: 12px; margin-top: 10px; }
+.tag-chip, .camp-card .tag-chip { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--chip-on); color: #fff; margin-right: 6px; }
+.camp-card.off { opacity: .6; }
+.p-fields { display: grid; grid-template-columns: 2fr 110px 1.4fr; gap: 10px; }
+.p-fields label, .p-text { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.p-fields input, .p-text textarea { font: inherit; color: var(--ink); padding: 7px 9px; border: 1px solid var(--line); border-radius: 5px; }
+.p-fields input.bad { border-color: var(--err-ink); }
+.p-text { margin-top: 12px; }
+.p-text textarea { min-height: 70px; resize: vertical; line-height: 1.45; }
+.p-text small { color: var(--muted); }
+.p-opts { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 12px; font-size: 13px; }
+.p-opts label { display: flex; gap: 6px; align-items: center; }
+.p-warn { color: var(--err-ink); font-size: 12px; }
+.find-acct { border-top: 1px solid var(--line); padding: 10px 0; }
+.find-acct:first-of-type { border-top: none; }
+.find-acct a.acct { font-weight: 700; color: var(--navy); text-decoration: none; }
+.find-acct a.acct:hover { text-decoration: underline; }
+.find-acct ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.45; }
+.find-acct li { margin: 3px 0; overflow-wrap: anywhere; }
+.find-acct li a { color: var(--blue); }
+@media (max-width: 760px) { .p-fields { grid-template-columns: 1fr; } }

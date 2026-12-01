@@ -1,0 +1,64 @@
+[hidden] { display: none !important; }
+.camp-layout { display: grid; grid-template-columns: 250px 1fr; gap: 20px; padding: 20px; align-items: start; }
+@media (max-width: 860px) { .camp-layout { grid-template-columns: 1fr; } }
+.camp-wide { width: 100%; justify-content: center; }
+.camp-list { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; }
+.camp-card { text-align: left; font: inherit; border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 8px 10px; cursor: pointer; }
+.camp-card[aria-current="true"] { border-color: var(--navy); box-shadow: inset 3px 0 0 var(--navy); }
+.camp-card b { display: block; color: var(--navy); }
+.camp-card span { font-size: 12px; color: var(--muted); }
+.camp-settings { font-size: 13px; color: var(--muted); }
+.camp-settings summary { cursor: pointer; }
+.camp-settings label { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+.camp-settings textarea, .camp-settings input { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 5px; }
+
+.camp-main { min-width: 0; }
+.camp-sheet { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px 24px; margin-bottom: 18px; }
+.camp-sheet h2 { margin: 0 0 12px; color: var(--navy); font-size: 18px; }
+.camp-fields { display: grid; grid-template-columns: 2fr 1fr 1fr 110px; gap: 10px; }
+.camp-fields label, .camp-desc { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.camp-fields input, .camp-desc textarea, .camp-link-add input { font: inherit; color: var(--ink); padding: 7px 9px; border: 1px solid var(--line); border-radius: 5px; }
+.camp-desc { margin-top: 12px; }
+.camp-desc textarea { min-height: 90px; resize: vertical; line-height: 1.45; }
+.camp-links { margin-top: 12px; font-size: 13px; }
+.camp-links ul { margin: 4px 0 8px; padding-left: 18px; }
+.camp-links li { margin: 2px 0; }
+.camp-link-add { display: grid; grid-template-columns: 1fr 2fr auto; gap: 6px; }
+.camp-gen { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.camp-gen .hint { margin: 0; }
+.camp-gen .err { color: var(--err-ink, #B42318); font-size: 13px; }
+.spinner { width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--navy); border-radius: 50%; display: inline-block; animation: spin .8s linear infinite; vertical-align: -2px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.camp-sheet-actions { display: flex; gap: 6px; float: right; }
+@media (max-width: 760px) { .camp-fields, .camp-link-add { grid-template-columns: 1fr; } }
+
+.camp-summary { margin: 0 0 14px; line-height: 1.5; }
+.target { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; background: #fff; }
+.target-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.target-head .rank { font-weight: 700; color: var(--muted); min-width: 22px; }
+.target-head a.acct { font-weight: 700; color: var(--navy); font-size: 15px; text-decoration: none; }
+.target-head a.acct:hover { text-decoration: underline; }
+.badge { font-size: 11px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.badge.fit-strong { background: #E7F3EC; border-color: #A9D3B8; color: #1E6B3A; }
+.badge.fit-good { background: #EEF3F8; border-color: #B9CDE0; color: var(--navy); }
+.target-head select { margin-left: auto; font: inherit; font-size: 12px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 5px; }
+.target ul.why { margin: 8px 0 6px; padding-left: 20px; font-size: 13px; line-height: 1.45; }
+.target .invite { font-size: 13px; margin-bottom: 8px; }
+.email { border-top: 1px dashed var(--line); padding-top: 8px; }
+.email input, .email textarea { width: 100%; box-sizing: border-box; font: inherit; border: 1px solid transparent; border-radius: 5px; padding: 5px 7px; color: var(--ink); }
+.email input { font-weight: 600; }
+.email textarea { resize: vertical; line-height: 1.5; font-size: 13px; }
+.email input:hover, .email textarea:hover, .email input:focus, .email textarea:focus { border-color: var(--line); outline: none; }
+.email-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 4px; font-size: 12px; }
+.email-actions a { color: var(--blue); }
+.target.done { opacity: .75; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* agencies: campaign scope and grouping */
+.camp-scope { margin-top: 12px; font-size: 13px; }
+.scope-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.scope-chip { font: inherit; font-size: 12px; border: 1px solid var(--line); background: #fff; color: var(--muted); border-radius: 999px; padding: 2px 10px; cursor: pointer; }
+.scope-chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.targets-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.targets-head .seg { margin-bottom: 12px; }
+.target-group { margin: 16px 0 8px; font-size: 14px; color: var(--navy); }

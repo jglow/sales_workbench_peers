@@ -1,0 +1,2 @@
+psycopg[binary]>=3.2,<4
+anthropic>=1.15,<2   # Campaigns: AI target lists (Tanzu only; the Mac Mini runs without it)
