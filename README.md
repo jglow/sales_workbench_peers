@@ -17,8 +17,8 @@ Nobody else can see your accounts, and your Claude connects only to your copy.
 
 ## On your Mac
 
-1. **Open it the first time.** macOS warns about apps from outside the App Store. Open it once, then go to System
-   Settings → Privacy & Security, scroll down and click **Open Anyway** next to Sales Workbench.
+1. **Before opening it the first time,** remove the "downloaded from the internet" mark, or macOS says the app is
+   damaged (it isn't; it's just not signed by Apple). In Terminal: `xattr -dr com.apple.quarantine "/Applications/Sales Workbench.app"`
 2. **Answer three questions:** your name, who you sell to, and Tanzu or VCF products. Say yes to iCloud backups.
 3. **Connect Claude Desktop** when it offers. Claude Desktop asks you to install the Sales Workbench extension.
    After that, ask Claude things like "add NOAA under Commerce to my Pipeline" or "log today's call with IRS". To bring in a
@@ -32,7 +32,8 @@ Workbench. Hold **Option** while opening it to change your settings, reconnect C
 **From another computer at home:** hold Option while opening the app and choose **Share on my home network**. It shows
 an address like `http://your-mac.local:8787` and a password to use in the other computer's browser. Turn it on at home only.
 
-**Updates:** the app tells you when a new version is out. Download it and drag it over the old one; your data stays.
+**Updates:** the app tells you when a new version is out. Download it, drag it over the old one and run the same
+Terminal line again; your data stays.
 
 **What the Mac version doesn't have:** the Workbench on your phone or on claude.ai (Claude Desktop only), and commentary
 written automatically from the diary. Ask Claude to draft commentary from your diary instead.

@@ -26,13 +26,21 @@ Customer data on a personal laptop is your call under Broadcom's data policy. Th
 1. **Download** `Sales-Workbench-mac-<version>.zip` from the [latest release](../../releases/latest) (under **Assets**).
 2. **Unzip it** by double-clicking it in Downloads.
 3. **Drag Sales Workbench into Applications.**
-4. **Open it.** macOS stops it the first time, because it's not from the App Store. That's expected:
-   1. Click **Done** on the warning. Don't choose Move to Trash.
-   2. Open **System Settings → Privacy & Security** and scroll down to the Security section.
-   3. Next to "Sales Workbench was blocked", click **Open Anyway**, then enter your Mac password.
-   4. On macOS 14 or earlier you can instead right-click the app, choose **Open**, then **Open** again.
+4. **Remove the "downloaded from the internet" mark.** The app isn't from the App Store or signed by Apple, so if you
+   open it straight away, macOS says it "is damaged and can't be opened". It isn't damaged. Before opening it:
+   1. Open **Terminal** (press ⌘Space, type Terminal, press Return).
+   2. Paste this line and press Return. It prints nothing when it works.
 
-You only do this once. After that it opens like any other app.
+      ```
+      xattr -dr com.apple.quarantine "/Applications/Sales Workbench.app"
+      ```
+
+   3. Close Terminal.
+5. **Open Sales Workbench** from Applications.
+
+If you already saw the "damaged" message, click **Cancel** (not Move to Trash), then do step 4.
+
+You do this once per install. After that it opens like any other app.
 
 ## First time: set up and connect Claude
 
@@ -113,7 +121,7 @@ Good to know:
 
 **Backups.** Every change also writes a backup copy to iCloud Drive, in the folder "Sales Workbench backups". The 50 most recent are kept. Attached files and diary images aren't in those backups. For a full copy you can keep anywhere, use **Admin → Backup** now and then. **Admin → Restore** brings one back.
 
-**Updates.** When a new version is out, the app asks you once a day whether to download it. To install it, unzip the download and drag the new Sales Workbench over the old one in Applications. Your data and settings stay.
+**Updates.** When a new version is out, the app asks you once a day whether to download it. To install it, unzip the download, drag the new Sales Workbench over the old one in Applications, and run the Terminal line from Install step 4 again before opening it. Your data and settings stay.
 
 **Settings and other options.** Hold **Option** while you open the app for a menu:
 
@@ -131,8 +139,8 @@ Good to know:
 
 | What you see | What to do |
 | --- | --- |
-| "Sales Workbench can't be opened" or "Not Opened" | Do the Open Anyway step under Install. |
-| No Open Anyway button in Privacy & Security | Try to open the app once more, then look again. The button appears only after a blocked attempt. |
+| "Sales Workbench is damaged and can't be opened" | Click Cancel, not Move to Trash. Run the Terminal line in Install step 4, then open the app again. |
+| "Sales Workbench can't be opened" or "Not Opened" | Same fix: the Terminal line in Install step 4. |
 | "Sales Workbench didn't start" and a log opens | Send that log to Jeff. Restarting the Mac often fixes it. |
 | The browser says it can't connect to 127.0.0.1 | Open the Sales Workbench app; it restarts the Workbench and opens the page. |
 | Claude says it can't reach Sales Workbench | Open the app first (it must be running), then start a new chat. If you moved the app, open it once so the extension finds it. |
@@ -168,6 +176,6 @@ Anything else: hold Option, open the app, choose **Show the log**, and send it t
 | No sharing with a manager or teammate | Present or export slides instead |
 | iCloud backups leave out attachments and diary images | Use Admin → Backup now and then |
 | One Mac only, and the Workbench is off while the Mac sleeps | Share it on your home network; keep the Mac plugged in |
-| Not signed by Apple, so the first open needs Open Anyway | One time only |
+| Not signed by Apple, so macOS calls it "damaged" until you remove the download mark | One Terminal line per install or update (Install step 4) |
 
 **Privacy.** The app answers only this Mac, unless you turn on home-network sharing, which requires a password. There's no account to sign up for. Your data is on this Mac and in your iCloud backups. It reaches Anthropic only in the Claude conversations you have about it, under your Claude plan's terms.
