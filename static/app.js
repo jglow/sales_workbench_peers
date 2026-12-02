@@ -1559,7 +1559,9 @@
     if (!Array.isArray(data.settings.plays)) data.settings.plays = STARTER_PLAYS.map(c => ({ ...c, products: [...c.products] }));
     if (!data.settings.staleDays) data.settings.staleDays = 30;
     if (!data.settings.trackingSince) data.settings.trackingSince = today();
-    $("#btn-briefing").classList.toggle("has-new", !!data.briefing && data.briefing.at !== seenBriefing());
+    const due = briefingDue();  // none yet, or a week old: the Monday reminder (no routine writes this copy's)
+    $("#btn-briefing").classList.toggle("has-new", due || (!!data.briefing && data.briefing.at !== seenBriefing()));
+    $("#btn-briefing").title = due ? "The weekly briefing is due: open it to copy the requests for Claude" : "Weekly pipeline briefing from the AI Assistant";
     const main = $("#sections");
     main.replaceChildren();
     document.body.classList.toggle("by-agency", viewMode === "agency");
@@ -2293,11 +2295,40 @@
   });
 
   // ---------- briefing (written by the AI Assistant) ----------
+  function briefingDue() {
+    const at = data.briefing && Date.parse(data.briefing.at);
+    return !at || Date.now() - at > 7 * 864e5;
+  }
+  // The weekly research and briefing as requests to paste into Claude (Desktop or claude.ai), for copies with no
+  // scheduled routine (the Mac edition can't be reached by one). Same tools the routines use.
+  const RESEARCH_REQUEST = `Run my weekly account research in Sales Workbench.
+1. Call get_settings, list_research_prompts (enabled_only true) and list_accounts (full true).
+2. For each Priority and Pipeline account, search the web for the last 30 days: news, USAspending awards and SAM.gov opportunities that matter for what I sell. Aim the searches at the people, divisions and competitors in each account's Profile.
+3. Save each account's findings with set_latest, newest first, one line per item: "- YYYY-MM-DD · Source · what it is · why it matters · URL". Keep earlier lines that still matter. Only what you can verify, with a link.
+4. Then run each enabled research prompt: get_research_prompt, follow its guide, and save with save_prompt_results.
+Work through the accounts in batches, and finish with a short list of what you found and what you skipped.`;
+  const BRIEFING_REQUEST = `Write my weekly pipeline briefing in Sales Workbench.
+1. Read get_settings, list_accounts (full true), get_changes for the last 7 days, find_gaps, and list_research_prompts (enabled_only true).
+2. Write plain text with short headed sections and "- " bullets:
+   - This week: the 5 most useful things for me to do, each naming the account and why now
+   - What moved in the last 7 days
+   - At risk: deals that are stale, quiet or have no next step
+   - New research worth acting on (from each account's Latest)
+   - One section per enabled research prompt, its name as the heading, following its briefing guidance
+   - Coming up: renewals, close dates and events in the next 30 days
+3. Facts from the data only; say when something is unverified. Save it with save_briefing.`;
+  async function copyRequest(text) {
+    try { await navigator.clipboard.writeText(text); toast("Copied. Paste it into a chat with Claude"); }
+    catch (_) { prompt("Copy this into a chat with Claude:", text); }
+  }
+  $("#btn-ask-research").addEventListener("click", () => copyRequest(RESEARCH_REQUEST));
+  $("#btn-ask-briefing").addEventListener("click", () => copyRequest(BRIEFING_REQUEST));
   function seenBriefing() { try { return localStorage.getItem("ts-briefing-seen") || ""; } catch (_) { return ""; } }
   function openBriefing() {
     const b = data.briefing;
     $("#briefing-when").textContent = b ? "Written " + new Date(b.at).toLocaleString([], { weekday: "long", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "";
-    $("#briefing-text").textContent = b ? b.text : "No briefing yet. The AI Assistant writes one each week.";
+    if (b && briefingDue()) $("#briefing-when").textContent += " · over a week old";
+    $("#briefing-text").textContent = b ? b.text : "No briefing yet. Copy the requests below into a chat with Claude to write one.";
     if (b) { try { localStorage.setItem("ts-briefing-seen", b.at); } catch (_) { /* ignore */ } }
     $("#btn-briefing").classList.remove("has-new");
     $("#briefing").showModal();

@@ -16,4 +16,5 @@ prompts.json
 prompts.json.tmp
 inbox.json
 inbox.json.tmp
+dist/
 vars.yml

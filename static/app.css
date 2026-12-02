@@ -229,6 +229,8 @@ dialog.narrow { width: min(420px, 94vw); }
 .link-btn { border: none; background: none; color: var(--muted); cursor: pointer; font-size: 10px; text-decoration: underline; padding: 2px 0; }
 .btn.has-new { border-color: #B54708; color: #B54708; font-weight: 600; }
 .btn.has-new::after { content: " •"; }
+.briefing-ask { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.briefing-ask .hint { flex-basis: 100%; margin: 0; }
 .changes-filters { display: flex; gap: 8px; margin-bottom: 10px; }
 .changes-filters select { font: inherit; padding: 5px 6px; border: 1px solid var(--line); border-radius: 6px; }
 .changes-list { max-height: 60vh; overflow: auto; }

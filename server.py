@@ -22,6 +22,12 @@ Environment variables:
                      MCP connector, and with settings.sharing.hideDiary (default on) get the
                      Sales Diary without its text.
   TS_REDIRECT_URL    retire this copy: pages redirect there, saves are refused (410)
+  TS_LOCAL        1 = the Mac app (local edition): listen on 127.0.0.1 only and refuse requests whose Host
+                  isn't this machine (so no web page can reach it through DNS rebinding)
+  TS_LAN          1 = with TS_LOCAL, also answer the home network (TS_HOST 0.0.0.0): other machines need
+                  TS_PASSWORD (Basic auth); this Mac itself still needs none
+  TS_DATA_DIR     where data.json and the other documents, attachments and change log live (default: next to this file)
+  TS_BACKUP_DIR   where the rolling backups go (default: backups/ in the data folder), e.g. a folder in iCloud Drive
 
 Single sign-on turns on when a p-identity (Tanzu SSO) service is bound (or TS_SSO_AUTH_DOMAIN,
 TS_SSO_CLIENT_ID and TS_SSO_CLIENT_SECRET are set): browsers sign in with OIDC (authorization
@@ -61,6 +67,27 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 STATIC = ROOT / "static"
+LOCAL = os.environ.get("TS_LOCAL", "").strip() == "1"
+
+
+def _self_hosts():
+    """Names this Mac may call itself: localhost, its host name and its Bonjour (.local) name."""
+    names = {"127.0.0.1", "localhost", "::1", socket.gethostname().lower()}
+    if LOCAL:
+        try:
+            import subprocess
+            bonjour = subprocess.run(["scutil", "--get", "LocalHostName"], capture_output=True, text=True, timeout=3).stdout.strip()
+            if bonjour:
+                names.add(bonjour.lower() + ".local")
+        except Exception:
+            pass
+    return names
+
+
+SELF_HOSTS = _self_hosts()
+LAN = LOCAL and os.environ.get("TS_LAN", "").strip() == "1" and bool(os.environ.get("TS_PASSWORD"))  # never open without one
+DATA_DIR = Path(os.environ["TS_DATA_DIR"]).expanduser() if os.environ.get("TS_DATA_DIR", "").strip() else ROOT
+DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def static_build_id():
@@ -74,26 +101,26 @@ def static_build_id():
 
 
 BUILD_ID = static_build_id()
-DATA = ROOT / "data.json"
+DATA = DATA_DIR / "data.json"
 SEED = ROOT / "seed-data.json"          # Jeff's accounts; a peer copy has none and starts from the empty seed
 SEED_EMPTY = ROOT / "seed-empty.json"   # settings (sections, checklist, stages) with no accounts
-NAPKIN = ROOT / "napkin.json"            # Back of the Napkin: its own document, so napkin saves never
+NAPKIN = DATA_DIR / "napkin.json"            # Back of the Napkin: its own document, so napkin saves never
 NAPKIN_SEED = ROOT / "napkin-seed.json"  # conflict with pipeline edits
-CAMPAIGNS = ROOT / "campaigns.json"      # Campaigns: their own document too (Postgres row 3)
+CAMPAIGNS = DATA_DIR / "campaigns.json"      # Campaigns: their own document too (Postgres row 3)
 CAMPAIGNS_SEED = {"version": 1, "updatedAt": "", "settings": {"signature": owner.FULL_NAME + "\nBroadcom", "maxTargets": 15}, "campaigns": []}
-PROMPTS = ROOT / "prompts.json"          # Research prompt library: its own document (Postgres row 4)
+PROMPTS = DATA_DIR / "prompts.json"          # Research prompt library: its own document (Postgres row 4)
 PROMPTS_SEED = ROOT / "prompts-seed.json"
-INBOX = ROOT / "inbox.json"              # feedback from peers' copies (peers.py; Postgres row 5)
+INBOX = DATA_DIR / "inbox.json"              # feedback from peers' copies (peers.py; Postgres row 5)
 INBOX_KEEP = 500
-BACKUPS = ROOT / "backups"
+BACKUPS = Path(os.environ["TS_BACKUP_DIR"]).expanduser() if os.environ.get("TS_BACKUP_DIR", "").strip() else DATA_DIR / "backups"
 KEEP_BACKUPS = 50
 MAX_BODY = 5 * 1024 * 1024
 MAX_FILE = 25 * 1024 * 1024          # account attachments (PDFs etc.), stored outside the JSON document
-FILES = ROOT / "files"               # FileStore attachments: <id> + <id>.json metadata
+FILES = DATA_DIR / "files"               # FileStore attachments: <id> + <id>.json metadata
 INLINE_TYPES = ("application/pdf", "image/png", "image/jpeg", "image/gif", "image/webp")  # everything else downloads
 
 PORT = int(os.environ.get("PORT") or os.environ.get("TS_PORT", "8787"))
-HOST = os.environ.get("TS_HOST", "0.0.0.0")
+HOST = os.environ.get("TS_HOST", "127.0.0.1" if LOCAL and not LAN else "0.0.0.0")
 USER = os.environ.get("TS_USER", "").strip() or owner.NAME.lower()
 PASSWORD = os.environ.get("TS_PASSWORD", "")
 REDIRECT = os.environ.get("TS_REDIRECT_URL", "").rstrip("/")  # retired copy: send everyone to the new home
@@ -134,7 +161,7 @@ def load_prompts_seed():
 CHANGE_DAYS = 180
 CHANGE_CAP = 2000  # entries returned when fields are skipped (the heat map reads 180 days of edits)
 COALESCE_SECS = 600
-CHANGES = ROOT / "changes.json"
+CHANGES = DATA_DIR / "changes.json"
 SPENT = {}  # FileStore's one-time OAuth ids (Postgres keeps them in ts_spent)
 
 
@@ -442,7 +469,7 @@ class FileStore:
                 return 409, {"error": "conflict", "current": current}
             incoming["version"] = int(current.get("version", 0)) + 1
             incoming["updatedAt"] = now_iso()
-            BACKUPS.mkdir(exist_ok=True)
+            BACKUPS.mkdir(parents=True, exist_ok=True)
             stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S-%f")
             shutil.copyfile(DATA, BACKUPS / f"data-{stamp}.json")
             for p in sorted(BACKUPS.glob("data-*.json"))[:-KEEP_BACKUPS]:
@@ -496,7 +523,7 @@ class FileStore:
                 return 409, {"error": "conflict", "current": current}
             incoming["version"] = int(current.get("version", 0)) + 1
             incoming["updatedAt"] = now_iso()
-            BACKUPS.mkdir(exist_ok=True)
+            BACKUPS.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(CAMPAIGNS, BACKUPS / f"campaigns-{dt.datetime.now().strftime('%Y%m%d-%H%M%S-%f')}.json")
             for p in sorted(BACKUPS.glob("campaigns-*.json"))[:-KEEP_BACKUPS]:
                 p.unlink()
@@ -520,7 +547,7 @@ class FileStore:
                 return 409, {"error": "conflict", "current": current}
             incoming["version"] = int(current.get("version", 0)) + 1
             incoming["updatedAt"] = now_iso()
-            BACKUPS.mkdir(exist_ok=True)
+            BACKUPS.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(PROMPTS, BACKUPS / f"prompts-{dt.datetime.now().strftime('%Y%m%d-%H%M%S-%f')}.json")
             for p in sorted(BACKUPS.glob("prompts-*.json"))[:-KEEP_BACKUPS]:
                 p.unlink()
@@ -572,7 +599,7 @@ class FileStore:
                 return 409, {"error": "conflict", "current": current}
             incoming["version"] = int(current.get("version", 0)) + 1
             incoming["updatedAt"] = now_iso()
-            BACKUPS.mkdir(exist_ok=True)
+            BACKUPS.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(NAPKIN, BACKUPS / f"napkin-{dt.datetime.now().strftime('%Y%m%d-%H%M%S-%f')}.json")
             for p in sorted(BACKUPS.glob("napkin-*.json"))[:-KEEP_BACKUPS]:
                 p.unlink()
@@ -1124,6 +1151,24 @@ class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *a, **kw):
         super().__init__(*a, directory=str(STATIC), **kw)
 
+    def _loopback(self):
+        return self.client_address[0] in ("127.0.0.1", "::1", "::ffff:127.0.0.1")
+
+    def parse_request(self):
+        """Local edition: requests from this Mac must name this Mac (so a web page can't reach the app by DNS
+        rebinding); other machines get in only with TS_LAN, and then only with the password (_role)."""
+        if not super().parse_request():
+            return False
+        if not LOCAL:
+            return True
+        if self._loopback():
+            if (self.headers.get("Host") or "").rsplit(":", 1)[0].strip("[]").lower() in SELF_HOSTS:
+                return True
+        elif LAN:
+            return True
+        self.send_error(403, "This Workbench only answers this computer")
+        return False
+
     # --- auth -------------------------------------------------------------
     def _cookie(self, name):
         c = SimpleCookie()
@@ -1151,7 +1196,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def _role(self):
         """'editor' (Jeff, the password, or no auth configured), 'viewer' (view-only list), or None."""
-        if (not SSO and not PASSWORD) or self._password_ok():
+        if (not SSO and not PASSWORD) or self._password_ok() or (LOCAL and self._loopback()):
             return "editor"
         email = self._session_email()
         if email and email in ALLOWED:
@@ -1821,13 +1866,18 @@ def main():
     httpd = ThreadingHTTPServer((HOST, PORT), Handler)
     print("Sales Workbench is running.")
     print("  This Mac:      http://localhost:%d" % PORT)
-    host = socket.gethostname()
-    if host and not host.endswith(".local"):
-        host += ".local"
-    print("  Bonjour name:  http://%s:%d" % (host, PORT))
-    for a in lan_addresses():
-        print("  LAN address:   http://%s:%d" % (a, PORT))
-    print("  Password:      %s" % ("required (user '%s')" % USER if PASSWORD else "OFF — set TS_PASSWORD to require one"))
+    if LOCAL:
+        print("  Local edition: %s; data in %s, backups in %s" % (
+            "this computer, and the home network with the password (user '%s')" % USER if LAN and PASSWORD
+            else "this computer only", DATA_DIR, BACKUPS))
+    else:
+        host = socket.gethostname()
+        if host and not host.endswith(".local"):
+            host += ".local"
+        print("  Bonjour name:  http://%s:%d" % (host, PORT))
+        for a in lan_addresses():
+            print("  LAN address:   http://%s:%d" % (a, PORT))
+        print("  Password:      %s" % ("required (user '%s')" % USER if PASSWORD else "OFF — set TS_PASSWORD to require one"))
     if SSO:
         print("  Sign-in:       SSO via %s; allowed: %s" % (SSO["auth_domain"], ", ".join(sorted(ALLOWED)) or "NOBODY (set TS_ALLOWED_EMAILS)"))
         print("  View-only:     %s" % (", ".join(sorted(viewers())) or "none (TS_VIEWER_EMAILS or Admin → Sharing)"))
